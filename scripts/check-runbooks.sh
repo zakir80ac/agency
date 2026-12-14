@@ -98,3 +98,33 @@ if errors:
 print(f"PASSED: {len(runbooks)} runbooks, {total_refs} agent slug references — "
       f"all resolve to real agent files.")
 PYEOF
+
+# --- Business workflow templates (strategy/workflows.json) -------------------
+python3 scripts/build-workflows.py --check
+python3 - <<'PYEOF'
+import json, os, subprocess, sys
+NON_DIVISION = {"integrations", "examples", "strategy", "scripts", ".github"}
+tracked = subprocess.check_output(["git", "ls-files", "*/*.md"]).decode().splitlines()
+real = {os.path.basename(p)[:-3] for p in tracked if p.split("/")[0] not in NON_DIVISION}
+data = json.load(open("strategy/workflows.json"))
+errors, refs = [], 0
+for wf in data["workflows"]:
+    if not wf["steps"]:
+        errors.append(f"workflow '{wf['slug']}' has no agents")
+    if wf["checkpoints"] < 1:
+        errors.append(f"workflow '{wf['slug']}' has no human checkpoint")
+    for st in wf["steps"]:
+        refs += 1
+        if st["agent"] not in real:
+            errors.append(f"workflow '{wf['slug']}': slug '{st['agent']}' does not match any agent file")
+for teamfile in sorted(os.listdir("strategy/teams")):
+    for line in open(os.path.join("strategy/teams", teamfile)):
+        slug = line.split("#")[0].strip()
+        if slug and slug not in real:
+            errors.append(f"team '{teamfile}': slug '{slug}' does not match any agent file")
+if errors:
+    print(f"FAILED: {len(errors)} workflow/team error(s).")
+    for e in errors: print(f"  ERROR {e}")
+    sys.exit(1)
+print(f"PASSED: {len(data['workflows'])} workflows, {refs} agent references; team files resolve.")
+PYEOF

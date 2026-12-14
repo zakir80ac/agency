@@ -350,7 +350,7 @@ install_file() {
 #
 # claude-code and copilot copy the source file under its own name. For most
 # agents that is <division>-<slug>.md, but 73 of 279 are named <slug>.md
-# already (all of game-development/, most of specialized/), and for those the
+# already (most of specialized/), and for those the
 # name is exactly what gemini-cli, opencode, qwen and zcode write. Measuring
 # with one engineering agent missed that, so `--tool claude-code,qwen --path X`
 # reported both installs OK while qwen overwrote the Claude Code file. One
@@ -610,10 +610,10 @@ TEAM_SEL=()      # 1/0 per ALL_DIVISIONS
 division_emoji() {
   if ! supports_unicode; then printf '*'; return; fi
   case "$1" in
-    academic) printf '📚';; design) printf '🎨';; engineering) printf '💻';;
-    finance) printf '💵';; game-development) printf '🎮';; gis) printf '🌍';; marketing) printf '📢';;
+    design) printf '🎨';; engineering) printf '💻';;
+    finance) printf '💵';; gis) printf '🌍';; marketing) printf '📢';;
     paid-media) printf '💰';; product) printf '📊';; project-management) printf '🎬';;
-    research) printf '🔍';; sales) printf '💼';; security) printf '🔒';; spatial-computing) printf '🥽';;
+    research) printf '🔍';; sales) printf '💼';; security) printf '🔒';;
     specialized) printf '🎯';; support) printf '🛟';; testing) printf '🧪';; *) printf '•';;
   esac
 }

@@ -345,7 +345,7 @@ assert_eq 0 "$(count_md "$dest")" "a refused install writes nothing"
 # qwen with one of those used to report two successful installs while qwen's
 # file replaced Claude Code's. The refusal comes before any conversion, so this
 # stays cheap too.
-slug_named="$(for f in "$REPO_ROOT"/game-development/*.md; do
+slug_named="$(for f in "$REPO_ROOT"/specialized/*.md; do
   is_agent_file "$f" && [[ "$(basename "$f" .md)" == "$(agent_slug "$f")" ]] && { agent_slug "$f"; break; }
 done)"
 home="$(sandbox path-collision-slug-named)"
