@@ -1,6 +1,6 @@
 # Start Here: The Agency for Business Owners
 
-This library gives you 283 ready-made AI specialists ("agents"): a bookkeeper, a sales coach, a recruiter, a social media manager and many more. Each agent is a set of written instructions that turns a general AI assistant like Claude into a focused expert that follows a proven way of working.
+This library gives you 220 ready-made AI specialists ("agents"): a bookkeeper, a sales coach, a recruiter, a social media manager and many more. Each agent is a set of written instructions that turns a general AI assistant like Claude into a focused expert that follows a proven way of working.
 
 You don't need to be technical to use them. This page shows you how to find the right agent for a problem and put it to work in a few minutes.
 
@@ -94,7 +94,7 @@ Open **[docs/catalog.html](docs/catalog.html)** in your browser (download the re
 
 ## Ready-made teams
 
-Instead of installing all 283 agents, install the team you need. Each file in [`strategy/teams/`](strategy/teams/) lists one team.
+Instead of installing all 220 agents, install the team you need. Each file in [`strategy/teams/`](strategy/teams/) lists one team.
 
 | Team | Agents | Good for |
 |---|---|---|
@@ -130,10 +130,34 @@ For bigger jobs, a playbook ("runbook") tells you which agents to use, in what o
 
 ---
 
+## Business workflow templates
+
+A workflow template chains several agents to finish one real business job from start to end. Each one tells you when to use it, what you need before you start, which agent does which step, the exact prompts to copy, and where **you** must approve before anything is sent, signed or paid. See the full list in [`strategy/workflows/`](strategy/workflows/README.md).
+
+| Business need | Workflow | Use it when |
+|---|---|---|
+| Sales & bids | [Win a tender or RFP](strategy/workflows/tender-response.md) | A tender or formal request for proposal arrives |
+| Customer retention & growth | [Key account review](strategy/workflows/key-account-review.md) | Every quarter, for your most important customers |
+| Growth & expansion | [Enter a new market](strategy/workflows/enter-a-new-market.md) | You want to sell in another GCC country or to a new type of customer |
+| Marketing & brand | [Monthly content calendar](strategy/workflows/monthly-content-calendar.md) | You need a month of on-brand posts in English and Arabic |
+| Customer service | [Resolve a customer complaint](strategy/workflows/resolve-a-customer-complaint.md) | A complaint comes in and you want it fixed for good |
+| Cash & collections | [Collect overdue invoices](strategy/workflows/collect-overdue-invoices.md) | Customers are paying late |
+| Reporting & governance | [Monthly management report](strategy/workflows/monthly-management-report.md) | You want one clear monthly pack for the owner or board |
+| Procurement & suppliers | [Choose a supplier](strategy/workflows/choose-a-supplier.md) | You're buying something important or switching vendor |
+| Legal & contracts | [Review a contract](strategy/workflows/review-a-contract.md) | Before you sign any contract |
+| People & HR | [Onboard a new employee](strategy/workflows/onboard-a-new-employee.md) | Someone has accepted your offer |
+| Risk & compliance | [Approve a new AI tool](strategy/workflows/approve-a-new-ai-tool.md) | Staff want to use a new AI tool or automation |
+| Operations & process | [Write a policy or SOP](strategy/workflows/write-a-policy-or-sop.md) | "How we do things" lives only in people's heads |
+| Leadership & management | [Weekly management meeting](strategy/workflows/weekly-management-meeting.md) | You want a short weekly meeting that ends in decisions |
+
+Want your own? Copy [the blank template](strategy/workflows/TEMPLATE.md).
+
+---
+
 ## Tips for good results
 
 1. **Give context.** Tell the agent about your business, your customers, your numbers and your goal. The more specific you are, the better the answer.
 2. **Ask for a deliverable.** "Write the email", "build the table", "give me a 30-day plan" works better than "what do you think?"
 3. **Combine agents.** Ask one agent for a plan and another to check it, for example the Strategy Duel Agent for a decision or the Legal Compliance Checker for a policy.
 4. **Keep a human in charge.** Agents prepare, draft and check. You decide. Have a qualified professional confirm anything legal, tax, medical or financial before you act on it.
-5. **Never paste secrets.** Don't share passwords, full card numbers or customers' private data with any AI tool unless your company has approved it.
+5. **Never paste secrets.** Don't share passwords, full card numbers or customers' private data with any AI tool unless your company has approved it. For confidential work (prices, contracts, staff and customer data), use a private gateway such as Agency Shield so sensitive details are masked or kept on your own systems.

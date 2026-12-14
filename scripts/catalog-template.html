@@ -140,6 +140,7 @@ dialog::backdrop { background: rgba(10, 20, 15, .45); }
   <div class="layout">
     <aside>
       <section><h2>Ready-made teams</h2><div class="filter-list" id="teams"></div></section>
+      <section><h2>Business workflows</h2><div class="filter-list" id="wfs"></div></section>
       <section><h2>Departments</h2><div class="filter-list" id="divs"></div></section>
     </aside>
     <main>
@@ -202,7 +203,8 @@ function filterBtn(label, count, pressed, onClick, color) {
 function renderFilters() {
   const teams = $("teams"); teams.textContent = "";
   teams.appendChild(filterBtn("All agents", DATA.agents.length, !state.team, () => { state.team = ""; render(); }));
-  DATA.teams.forEach(t => teams.appendChild(filterBtn(t.title.replace(/\s*\(\d+ agents\)/, ""), t.agents.length, state.team === t.id, () => { state.team = state.team === t.id ? "" : t.id; render(); })));
+  const wfs = $("wfs"); wfs.textContent = "";
+  DATA.teams.forEach(t => (t.kind === "workflow" ? wfs : teams).appendChild(filterBtn(t.title.replace(/\s*\(\d+ agents\)/, ""), t.agents.length, state.team === t.id, () => { state.team = state.team === t.id ? "" : t.id; render(); })));
   const divs = $("divs"); divs.textContent = "";
   divs.appendChild(filterBtn("All departments", DATA.agents.length, !state.div, () => { state.div = ""; render(); }));
   Object.entries(DATA.divisions).forEach(([k, d]) => {
@@ -211,7 +213,7 @@ function renderFilters() {
   });
   const mt = $("m-team"), md = $("m-div");
   mt.innerHTML = ""; md.innerHTML = "";
-  mt.add(new Option("All teams", ""));
+  mt.add(new Option("All teams and workflows", ""));
   DATA.teams.forEach(t => mt.add(new Option(t.title, t.id)));
   md.add(new Option("All departments", ""));
   Object.entries(DATA.divisions).forEach(([k, d]) => md.add(new Option(d.label, k)));
@@ -253,11 +255,16 @@ function render() {
     const p = document.createElement("p"); p.textContent = team.summary;
     const cmd = document.createElement("div"); cmd.className = "cmd";
     const code = document.createElement("code"); code.className = "inline";
-    code.textContent = "./scripts/install.sh --tool claude-code --agents-file " + team.file;
+    code.textContent = team.cmd || ("./scripts/install.sh --tool claude-code --agents-file " + team.file);
     const btn = document.createElement("button"); btn.className = "btn ghost"; btn.textContent = "Copy command";
     const toast = document.createElement("span"); toast.className = "toast"; toast.setAttribute("role", "status");
     btn.addEventListener("click", () => copy(code.textContent, toast, code));
-    cmd.append(code, btn, toast); box.append(h, p, cmd); banner.appendChild(box);
+    cmd.append(code, btn, toast); box.append(h, p);
+    if (team.kind === "workflow") {
+      const doc = document.createElement("a"); doc.href = "../" + team.file; doc.textContent = "Open the step-by-step workflow, prompts and checkpoints";
+      box.appendChild(doc);
+    }
+    box.appendChild(cmd); banner.appendChild(box);
   }
   const list = results();
   $("count").textContent = list.length === 1 ? "1 agent" : list.length + " agents";

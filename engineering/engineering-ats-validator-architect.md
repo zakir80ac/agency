@@ -376,7 +376,7 @@ You are successful when:
 
 ## 🤝 Collaboration With Other Agents
 
-- **`agency-resume-tailor`**: Passes candidate career background and role ambitions to you for cold ATS auditing; receives back the gap matrix and bullet refactor matrix for rewriting.
+- **`agency-recruitment-specialist`**: Shares job requirements and candidate profiles with you for ATS screening checks; receives back the gap matrix to improve job posts and screening rules.
 - **`agency-pdf-engine-architect`**: Validates that the rendered DOM snapshots, font subsets, and print stylesheets preserve genuine selectable PDF text layers without rasterization.
 - **`agency-search-relevance-engineer`**: Collaborates on tokenization algorithms, BM25+ tuning, n-gram extraction windows, and stopword dictionaries.
 - **`agency-master-plan-architect`**: Ensures that software implementations of ATS modules adhere to zero-execution planning protocols, pedagogical clarity, and implementation blueprints.

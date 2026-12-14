@@ -59,6 +59,26 @@ def load_teams():
     return teams
 
 
+def load_workflows():
+    """Business workflow templates (strategy/workflows.json), shown as agent sets."""
+    path = os.path.join(ROOT, "strategy", "workflows.json")
+    if not os.path.isfile(path):
+        return []
+    out = []
+    for wf in json.load(open(path, encoding="utf-8"))["workflows"]:
+        slugs = list(dict.fromkeys(s["agent"] for s in wf["steps"]))
+        out.append({
+            "id": "wf-" + wf["slug"],
+            "kind": "workflow",
+            "title": wf["title"],
+            "summary": wf["need"] + " · " + wf["duration"] + " · " + wf["summary"],
+            "file": wf["doc"],
+            "cmd": "./scripts/install.sh --tool claude-code --agent " + ",".join(slugs),
+            "agents": slugs,
+        })
+    return out
+
+
 def load_agents(divisions):
     agents = []
     for div in divisions:
@@ -96,7 +116,7 @@ def main():
 
     divisions = json.load(open(os.path.join(ROOT, "divisions.json"), encoding="utf-8"))["divisions"]
     agents = load_agents(divisions)
-    teams = load_teams()
+    teams = load_teams() + load_workflows()
     known = {a["slug"] for a in agents}
     for t in teams:
         missing = [s for s in t["agents"] if s not in known]
